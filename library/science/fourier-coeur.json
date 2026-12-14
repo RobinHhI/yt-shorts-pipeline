@@ -1,0 +1,35 @@
+{
+  "angle": {
+    "topic": "Dessiner un cœur avec des cercles (série de Fourier)",
+    "hook": "Ce cœur n'est pas dessiné.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "fourier",
+    "title": "Un cœur dessiné avec des cercles (Fourier)",
+    "hook": "Ce cœur n'est pas dessiné.",
+    "narration": "Ce cœur n'est pas dessiné. Il est construit avec des cercles qui tournent. Avec seulement deux cercles, on obtient une simple ellipse. Avec six, le cœur se dessine. Avec soixante, il est presque parfait. C'est la série de Fourier : toute courbe fermée peut être reconstruite avec des cercles qui tournent à des vitesses différentes. Cette idée, ou ses dérivées, sert à compresser le son et les images. Abonne-toi pour la suite.",
+    "overlay_title": "Un cœur avec des cercles",
+    "overlay_subtitle": "la série de Fourier en action",
+    "anchors": [
+      "six",
+      "soixante"
+    ],
+    "params": {},
+    "description": "Une courbe fermée reconstruite par des cercles qui tournent : la série de Fourier, animée de 2 à 60 cercles.",
+    "tags": [
+      "fourier",
+      "série de Fourier",
+      "maths",
+      "épicycles",
+      "animation maths",
+      "sciences",
+      "transformée de Fourier",
+      "cercles"
+    ],
+    "hashtags": [
+      "maths",
+      "fourier"
+    ]
+  }
+}

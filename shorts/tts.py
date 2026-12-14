@@ -47,11 +47,11 @@ def _align(tokens: list[str], bounds: list[tuple[float, float, str]], dur: float
     return _distribute(tokens, 0.05, max(dur - 0.1, 0.2))  # aucun timing fourni
 
 
-async def _edge(text: str, voice: str, rate_pct: int, out: Path) -> list[tuple[float, float, str]]:
+async def _edge(text: str, voice: str, rate_pct: int, out: Path, pitch: str = "+0Hz") -> list[tuple[float, float, str]]:
     import edge_tts
 
     proxy = os.getenv("HTTPS_PROXY") or os.getenv("https_proxy") or None
-    comm = edge_tts.Communicate(text, voice, rate=f"{rate_pct:+d}%", boundary="WordBoundary", proxy=proxy)
+    comm = edge_tts.Communicate(text, voice, rate=f"{rate_pct:+d}%", pitch=pitch, boundary="WordBoundary", proxy=proxy)
     audio, bounds = bytearray(), []
     async for ch in comm.stream():
         if ch["type"] == "audio":
@@ -73,7 +73,7 @@ def _once(cfg: Settings, tokens: list[str], text: str, out: Path, rate: int) -> 
         return _align(tokens, [], duration(out)), duration(out)
     if cfg.tts_provider != "edge":
         raise RuntimeError(f"TTS_PROVIDER inconnu : {cfg.tts_provider}")
-    bounds = asyncio.run(_edge(text, cfg.tts_voice, rate, out))
+    bounds = asyncio.run(_edge(text, cfg.tts_voice, rate, out, cfg.tts_pitch))
     dur = duration(out)
     return _align(tokens, bounds, dur), dur
 

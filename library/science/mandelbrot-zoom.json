@@ -1,0 +1,34 @@
+{
+  "angle": {
+    "topic": "Zoom dans l'ensemble de Mandelbrot",
+    "hook": "Cette forme infinie tient dans une seule équation.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "mandelbrot",
+    "title": "Une équation, une infinité de détails",
+    "hook": "Cette forme infinie tient dans une seule équation.",
+    "narration": "Cette forme infinie tient dans une seule équation. Z devient Z au carré plus C. On répète, et on regarde si le nombre explose ou reste borné. Les points qui restent bornés forment l'ensemble de Mandelbrot. Quand on zoome, de nouveaux détails apparaissent, encore et encore, sans jamais s'arrêter. Et l'ensemble contient des copies miniatures de lui-même. Abonne-toi pour la suite.",
+    "overlay_title": "Ensemble de Mandelbrot",
+    "overlay_subtitle": "z → z² + c",
+    "anchors": [
+      "Quand"
+    ],
+    "params": {},
+    "description": "Zoom dans l'ensemble de Mandelbrot : une équation simple, z au carré plus c, et une infinité de détails.",
+    "tags": [
+      "mandelbrot",
+      "fractale",
+      "ensemble de mandelbrot",
+      "maths",
+      "zoom",
+      "animation maths",
+      "complexes",
+      "sciences"
+    ],
+    "hashtags": [
+      "maths",
+      "fractale"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "angle": {
+    "topic": "Figures de Lissajous",
+    "hook": "Voici deux oscillations perpendiculaires.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "lissajous",
+    "title": "Les figures de Lissajous, expliquées",
+    "hook": "Voici deux oscillations perpendiculaires.",
+    "narration": "Voici deux oscillations perpendiculaires. Une horizontale, une verticale. Quand l'une va deux fois plus vite que l'autre, on obtient un huit. Change le rapport, et la figure change. Trois sur deux. Trois sur quatre. Cinq sur quatre. Ces courbes s'appellent des figures de Lissajous. On les voit sur les oscilloscopes pour comparer des fréquences. Abonne-toi pour la suite.",
+    "overlay_title": "Figures de Lissajous",
+    "overlay_subtitle": "deux oscillations perpendiculaires",
+    "anchors": [
+      "Trois",
+      "Trois",
+      "Cinq"
+    ],
+    "params": {},
+    "description": "Figures de Lissajous : deux oscillations perpendiculaires dessinent des courbes selon le rapport de leurs fréquences.",
+    "tags": [
+      "lissajous",
+      "figures de lissajous",
+      "oscillations",
+      "maths",
+      "physique",
+      "oscilloscope",
+      "animation maths",
+      "fréquences"
+    ],
+    "hashtags": [
+      "maths",
+      "physique"
+    ]
+  }
+}

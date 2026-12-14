@@ -1,0 +1,35 @@
+{
+  "angle": {
+    "topic": "Paradoxe des anniversaires",
+    "hook": "Dans une pièce, combien faut-il de personnes pour avoir une chance sur deux que deux d'entre elles aient le même anniversaire ?",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "birthday",
+    "title": "23 personnes : 1 chance sur 2 d'avoir le même anniversaire",
+    "hook": "Dans une pièce, combien faut-il de personnes pour avoir une chance sur deux que deux d'entre elles aient le même anniversaire ?",
+    "narration": "Dans une pièce, combien faut-il de personnes pour avoir une chance sur deux que deux d'entre elles aient le même anniversaire ? Seulement vingt-trois. Avec cinquante-sept, c'est presque certain : plus de quatre-vingt-dix-neuf pour cent. Ça paraît faux, parce qu'on compare une personne aux autres, alors qu'il y a énormément de paires possibles : vingt-trois personnes font deux cent cinquante-trois paires. C'est le paradoxe des anniversaires. Abonne-toi pour la suite.",
+    "overlay_title": "Paradoxe des anniversaires",
+    "overlay_subtitle": "probabilité d'un anniversaire commun",
+    "anchors": [
+      "vingt-trois",
+      "cinquante-sept"
+    ],
+    "params": {},
+    "description": "Le paradoxe des anniversaires : avec 23 personnes, une chance sur deux que deux partagent leur date de naissance.",
+    "tags": [
+      "paradoxe des anniversaires",
+      "probabilités",
+      "maths",
+      "statistiques",
+      "anniversaire",
+      "animation maths",
+      "paradoxe",
+      "sciences"
+    ],
+    "hashtags": [
+      "maths",
+      "probabilites"
+    ]
+  }
+}

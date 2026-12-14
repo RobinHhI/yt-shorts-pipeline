@@ -43,6 +43,22 @@ Chaque run écrit dans `runs/<date>_<slug>/` : `trend.json`, `script.json`, `voi
 
 Les vidéos envoyées par `videos.insert` depuis un projet API **non audité** (créé après le 28/07/2020) sont **verrouillées en privé** par YouTube, et `publishAt` ne les publie donc pas. Pour que la programmation fonctionne réellement, le projet doit passer l'audit « YouTube API Services » (formulaire d'audit et d'extension de quota). En attendant, le pipeline fonctionne mais la mise en ligne reste manuelle dans YouTube Studio. Quota par défaut : 100 appels `videos.insert` par jour.
 
+## Style « brainrot »
+
+`STYLE=brainrot` dans `.env` : récit absurde à personnages originaux, 12 à 16 scènes de 2-3 s, image animée par scène (zoom punch, secousses, couleurs qui tournent, flashs), sous-titres géants de couleurs changeantes, bruitages synthétiques à chaque coupe, voix légèrement accélérée. Les images viennent de Pollinations (gratuit, sans clé, parfois des erreurs 503 : repli automatique sur un personnage dessiné localement) ; `IMAGE_PROVIDER=procedural` pour rester hors-ligne. Ne pas demander de personnages ou mèmes existants : ils appartiennent à des tiers. Si le contenu s'adresse à un public enfant, régler `YT_MADE_FOR_KIDS` selon les règles YouTube.
+
+## Style « science » (animations maths / physique)
+
+`STYLE=science` : vraies animations calculées par code (aucune clé, aucun réseau, rendu ~30-45 s), voix off, sous-titres mot à mot, 25-50 s. Scènes disponibles : `python main.py scenes` (double_pendulum, fourier, phyllotaxis, galton, waves, lissajous, kepler, bounce, mandelbrot, birthday, monty_hall, large_numbers, standing_waves). Chaque script JSON indique la scène, ses paramètres et des « ancres » (mots de la narration sur lesquels tombent les événements clés de l'animation). Exemples prêts à l'emploi dans `library/science/*.json` :
+
+```
+$env:STYLE="science"
+python main.py ingest library/science/tournesol-angle-or.json
+python main.py video
+python main.py publish
+```
+Pour ajouter une scène : une classe dans `shorts/science/scenes.py` (méthode `render(bg, u, t)` + `anchor_u`), puis l'ajouter à `SCENES`.
+
 ## Planification (`publishAt`)
 
 `scheduler.py` choisit le prochain créneau libre parmi `PUBLISH_SLOTS_WEEKDAY` / `PUBLISH_SLOTS_WEEKEND` (heure locale `TIMEZONE`), au moins `MIN_LEAD_MINUTES` dans le futur, avec un léger décalage aléatoire stable. Les créneaux utilisés sont mémorisés dans `state/schedule.json` : lancer `run` plusieurs fois remplit les créneaux suivants. Les créneaux par défaut (fin d'après-midi / début de soirée) sont une base raisonnable, à affiner avec YouTube Analytics (« Quand vos spectateurs sont en ligne »).

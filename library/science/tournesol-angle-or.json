@@ -1,0 +1,35 @@
+{
+  "angle": {
+    "topic": "L'angle d'or dans le tournesol",
+    "hook": "Regarde cette fleur de tournesol.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "phyllotaxis",
+    "title": "L'angle d'or : le secret du tournesol",
+    "hook": "Regarde cette fleur de tournesol.",
+    "narration": "Regarde cette fleur de tournesol. Chaque graine tourne du même angle que la précédente : cent trente-sept virgule cinq degrés. Change cet angle d'à peine un demi-degré, et des vides apparaissent. Reviens à l'angle d'or, et les graines remplissent tout l'espace. C'est lié au nombre d'or et à la suite de Fibonacci. La nature a trouvé un arrangement très efficace. Abonne-toi pour la suite.",
+    "overlay_title": "L'angle d'or",
+    "overlay_subtitle": "137,5° : le secret du tournesol",
+    "anchors": [
+      "Change",
+      "Reviens"
+    ],
+    "params": {},
+    "description": "Pourquoi les graines de tournesol suivent l'angle d'or de 137,5° : animation de la phyllotaxie, du nombre d'or et de Fibonacci.",
+    "tags": [
+      "angle d'or",
+      "nombre d'or",
+      "tournesol",
+      "fibonacci",
+      "phyllotaxie",
+      "maths",
+      "nature",
+      "animation maths"
+    ],
+    "hashtags": [
+      "maths",
+      "nombredor"
+    ]
+  }
+}

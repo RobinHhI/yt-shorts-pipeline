@@ -1,7 +1,7 @@
 """Orchestration des étapes. Chaque étape lit/écrit des fichiers dans runs/<date>_<slug>/."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from . import scheduler, scriptgen, state, trends, tts, video, youtube
@@ -42,6 +42,43 @@ def stage_trends(cfg: Settings, topic: str | None = None) -> Path:
     write_json(run / "trend.json", {"signals": trends.to_dicts(items[:80]), "angle": angle})
     log(f"sujet : {angle['topic']}")
     log(f"hook  : {angle['hook']}")
+    return run
+
+
+def stage_signals(cfg: Settings) -> dict:
+    """Collecte les tendances du jour SANS LLM (le « cerveau » est alors Claude, qui lit ce fichier)."""
+    items = trends.collect(cfg)
+    recent = state.recent_topics(cfg)
+    if cfg.history_from_youtube:
+        try:
+            recent += youtube.channel_context(cfg)[0]
+        except Exception as e:
+            log(f"historique YouTube indisponible ({type(e).__name__}: {e})")
+    top = sorted(items, key=lambda i: (i.source, -i.score))
+    return {"today": date.today().isoformat(), "niche": cfg.niche, "language": cfg.language,
+            "target_seconds": [cfg.min_seconds, cfg.max_seconds],
+            "target_words": [round((cfg.min_seconds + 1) * cfg.words_per_second),
+                             round((cfg.max_seconds - 1) * cfg.words_per_second)],
+            "recent_titles": recent, "signals": trends.to_dicts(top[:80])}
+
+
+def stage_ingest(cfg: Settings, path: Path) -> Path:
+    """Importe un angle + script déjà écrits (JSON) : validation, métadonnées, nouveau dossier de run."""
+    data = read_json(path)
+    angle, raw = data["angle"], data["script"]
+    script = scriptgen.finalize(cfg, raw, angle)
+    lo, hi = round((cfg.min_seconds + 1) * cfg.words_per_second), round((cfg.max_seconds - 1) * cfg.words_per_second)
+    n = script["word_count"]
+    if not lo * 0.92 <= n <= hi * 1.08:
+        log(f"ATTENTION : {n} mots, cible {lo}-{hi} (la vitesse de voix sera ajustée si possible)")
+    run = new_run(cfg, angle["topic"])
+    write_json(run / "trend.json", {"signals": [], "angle": angle})
+    write_json(run / "script.json", script)
+    if not cfg.dry_run:
+        state.add_topic(cfg, script["topic"], script["title"])
+    log(f"script importé : {script['title']} ({n} mots)")
+    for claim in script["verification_needed"]:
+        log(f"À VÉRIFIER avant publication : {claim}")
     return run
 
 

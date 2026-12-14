@@ -187,6 +187,16 @@ def pick_angle(cfg: Settings, items: list[TrendItem], recent: list[str]) -> dict
         "bénéfice concret, danger) sans mentir ni promettre ce que la vidéo ne livre pas.\n"
         "- Évite les sujets déjà traités."
     )
+    if cfg.style == "brainrot":
+        system = (
+            f"Tu inventes des concepts de YouTube Shorts « brainrot » en {cfg.language} : univers absurde, "
+            f"personnages originaux. Date du jour : {date.today().isoformat()}.\n"
+            "Prends un mot ou un thème tendance des signaux comme simple matière première (jamais de personne "
+            "réelle, de drame ni de sujet sensible) et invente un récit délirant autour. "
+            "topic = le concept, angle = la progression absurde, hook = phrase choc de 8 mots max, "
+            "key_facts = 3 à 8 péripéties absurdes dans l'ordre. N'imite aucun personnage ni mème existant. "
+            "Évite les concepts déjà traités."
+        )
     user = (
         "Sujets déjà traités récemment (à éviter) :\n- " + "\n- ".join(recent or ["(aucun)"]) +
         f"\n\nSignaux du jour :\n{signals or '(aucun signal disponible : propose un sujet evergreen)'}"

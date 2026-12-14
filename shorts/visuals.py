@@ -139,6 +139,9 @@ def _from_card(cfg: Settings, idx: int, text: str, frames: int, out: Path) -> st
 
 # --------------------------------------------------------------------------- API
 def make_clip(cfg: Settings, idx: int, scene: dict, frames: int, out: Path, used: set[int]) -> str:
+    if cfg.style == "brainrot":
+        from . import brainrot
+        return "brainrot:" + brainrot.clip(cfg, idx, scene, frames, out)
     if cfg.pexels_api_key and not cfg.dry_run:
         src = _from_pexels(cfg, scene["visual_query"], frames, out, used)
         if src:

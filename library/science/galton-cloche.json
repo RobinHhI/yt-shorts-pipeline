@@ -1,0 +1,34 @@
+{
+  "angle": {
+    "topic": "La courbe en cloche (planche de Galton)",
+    "hook": "Voici une planche de Galton.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "galton",
+    "title": "Le hasard dessine une courbe en cloche",
+    "hook": "Voici une planche de Galton.",
+    "narration": "Voici une planche de Galton. Des billes tombent au hasard, à gauche ou à droite, à chaque clou. Au début, tout semble désordonné. Mais plus il y a de billes, plus une forme apparaît. La courbe en cloche. C'est la loi normale. Le hasard, répété beaucoup de fois, devient prévisible. C'est pour ça que les tailles ou les erreurs de mesure suivent souvent cette courbe. Abonne-toi pour la suite.",
+    "overlay_title": "La courbe en cloche",
+    "overlay_subtitle": "planche de Galton",
+    "anchors": [
+      "courbe"
+    ],
+    "params": {},
+    "description": "Une planche de Galton animée : le hasard répété fait apparaître la loi normale, la fameuse courbe en cloche.",
+    "tags": [
+      "planche de galton",
+      "loi normale",
+      "courbe en cloche",
+      "probabilités",
+      "statistiques",
+      "maths",
+      "hasard",
+      "animation maths"
+    ],
+    "hashtags": [
+      "maths",
+      "probabilites"
+    ]
+  }
+}

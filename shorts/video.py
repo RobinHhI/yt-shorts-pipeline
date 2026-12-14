@@ -8,6 +8,7 @@ from .config import FPS, HEIGHT, WIDTH, Settings
 from .subtitles import build_ass
 from .tts import Word
 from .util import ffmpeg, log, probe
+from . import brainrot
 from .visuals import make_clip
 
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
@@ -35,6 +36,9 @@ def _pick_music(cfg: Settings, seed: str) -> Path | None:
 
 
 def build(cfg: Settings, run: Path, script: dict, words: list[Word], voice: Path, voice_dur: float) -> Path:
+    if cfg.style == "science":
+        from .science import render
+        return render(cfg, run, script, words, voice, voice_dur)
     scenes = script["scenes"]
     frames = scene_frames(scenes, words, voice_dur)
     total_frames = sum(frames)
@@ -61,19 +65,32 @@ def build(cfg: Settings, run: Path, script: dict, words: list[Word], voice: Path
     # 4) passe finale : voix normalisée (+ musique en fond) + sous-titres brûlés
     music = _pick_music(cfg, run.name)
     ass = "ass=subs.ass" + (f":fontsdir={cfg.fonts_dir}" if cfg.fonts_dir else "")
-    voice_chain = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad"
+    stereo = "aformat=sample_rates=44100:channel_layouts=stereo"
     inputs = ["-i", "silent.mp4", "-i", voice.name]
+    chains = [f"[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,{stereo},apad[v]"]
+    mix, n_in = ["[v]"], 2
+    if cfg.style == "brainrot" and cfg.sfx:
+        starts = [sum(frames[:i]) / FPS for i in range(len(frames))]
+        brainrot.make_sfx_track(scenes, starts, total, run / "sfx.wav")
+        inputs += ["-i", "sfx.wav"]
+        chains.append(f"[{n_in}:a]{stereo},volume=0.7,apad[x]")
+        mix.append("[x]")
+        n_in += 1
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fade_out = max(total - 1.5, 0)
-        audio = (f"{voice_chain}[v];[2:a]aresample=44100,volume=0.12,afade=t=in:d=1,"
-                 f"afade=t=out:st={fade_out:.2f}:d=1.5[m];"
-                 "[v][m]amix=inputs=2:duration=first:dropout_transition=0,volume=2,alimiter=limit=0.95[a]")
+        chains.append(f"[{n_in}:a]{stereo},volume=0.12,afade=t=in:d=1,afade=t=out:st={fade_out:.2f}:d=1.5[m]")
+        mix.append("[m]")
+    if len(mix) == 1:
+        chains[0] = chains[0][:-3] + "[a]"
     else:
-        audio = f"{voice_chain}[a]"
+        chains.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0,"
+                      f"volume={len(mix)},alimiter=limit=0.95[a]")
+    audio = ";".join(chains)
     ffmpeg([*inputs, "-filter_complex", f"[0:v]{ass}[vout];{audio}",
             "-map", "[vout]", "-map", "[a]", "-t", f"{total:.3f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24" if cfg.style == "brainrot" else "19",
+            "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "short.mp4"], cwd=run)
 
     final = run / "short.mp4"

@@ -1,0 +1,34 @@
+{
+  "angle": {
+    "topic": "Les aires égales de Kepler",
+    "hook": "Une planète tourne autour du Soleil.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "kepler",
+    "title": "Pourquoi les planètes accélèrent près du Soleil",
+    "hook": "Une planète tourne autour du Soleil.",
+    "narration": "Une planète tourne autour du Soleil. Mais elle ne va pas à la même vitesse partout. Près du Soleil, elle accélère. Loin, elle ralentit. Kepler l'a compris en 1609 : la ligne entre la planète et le Soleil balaie des aires égales en des temps égaux. Regarde ces secteurs. Ils n'ont pas la même forme, mais la même surface. C'est une conséquence de la conservation du moment cinétique. Abonne-toi pour la suite.",
+    "overlay_title": "Les lois de Kepler",
+    "overlay_subtitle": "aires égales en temps égaux",
+    "anchors": [
+      "Regarde"
+    ],
+    "params": {},
+    "description": "Deuxième loi de Kepler animée : une planète balaie des aires égales en des temps égaux, donc elle va plus vite près du Soleil.",
+    "tags": [
+      "kepler",
+      "lois de kepler",
+      "orbite",
+      "astronomie",
+      "physique",
+      "gravitation",
+      "animation physique",
+      "système solaire"
+    ],
+    "hashtags": [
+      "physique",
+      "astronomie"
+    ]
+  }
+}

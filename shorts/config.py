@@ -81,12 +81,16 @@ class Settings:
     tts_provider: str
     tts_voice: str
     tts_rate_pct: int
+    tts_pitch: str
     # visuels / montage
     pexels_api_key: str
     music_dir: str
     subtitle_font: str
     fonts_dir: str
     font_path: str
+    style: str
+    image_provider: str
+    sfx: bool
     # publication
     timezone: str
     slots_weekday: list[tuple[int, int]]
@@ -113,6 +117,9 @@ class Settings:
 def load() -> Settings:
     default_font = "Arial" if sys.platform.startswith(("win", "darwin")) else "DejaVu Sans"
     niche = _s("NICHE", "Intelligence artificielle et productivité : astuces, outils, actualités")
+    style = _s("STYLE", "educatif").lower()
+    brainrot = style == "brainrot"
+    science = style == "science"
     return Settings(
         root=ROOT,
         runs_dir=_path("RUNS_DIR", "runs"),
@@ -129,20 +136,24 @@ def load() -> Settings:
         reddit_subs=_list("REDDIT_SUBS", "technology,artificial"),
         youtube_api_key=_s("YOUTUBE_API_KEY"),
         youtube_trends_category=_s("YOUTUBE_TRENDS_CATEGORY_ID", "28"),
-        min_seconds=_i("MIN_SECONDS", 45),
-        max_seconds=_i("MAX_SECONDS", 55),
-        words_per_second=_f("WORDS_PER_SECOND", 2.4),
+        min_seconds=_i("MIN_SECONDS", 25 if science else 30 if brainrot else 45),
+        max_seconds=_i("MAX_SECONDS", 45 if brainrot else 50 if science else 55),
+        words_per_second=_f("WORDS_PER_SECOND", 2.6 if brainrot else 2.4),
         affiliate_url=_s("AFFILIATE_URL"),
         cta_text=_s("CTA_TEXT", "Le lien est en description."),
         ai_disclosure_line=_s("AI_DISCLOSURE_LINE", "Voix off générée par synthèse vocale (IA)."),
         tts_provider=_s("TTS_PROVIDER", "edge"),
         tts_voice=_s("TTS_VOICE", "fr-FR-VivienneMultilingualNeural"),
-        tts_rate_pct=_rate_pct(_s("TTS_RATE", "+0%")),
+        tts_pitch=_s("TTS_PITCH", "+0Hz"),
+        tts_rate_pct=_rate_pct(_s("TTS_RATE", "+10%" if brainrot else "+0%")),
         pexels_api_key=_s("PEXELS_API_KEY"),
         music_dir=_s("MUSIC_DIR"),
         subtitle_font=_s("SUBTITLE_FONT", default_font),
         fonts_dir=_s("FONTS_DIR"),
         font_path=_s("FONT_PATH"),
+        style=style,
+        image_provider=_s("IMAGE_PROVIDER", "pollinations" if brainrot else "pexels").lower(),
+        sfx=_b("SFX", brainrot),
         timezone=_s("TIMEZONE", "Europe/Paris"),
         slots_weekday=_slots("PUBLISH_SLOTS_WEEKDAY", "17:30,19:00"),
         slots_weekend=_slots("PUBLISH_SLOTS_WEEKEND", "11:00,18:00"),

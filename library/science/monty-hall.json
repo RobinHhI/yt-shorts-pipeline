@@ -1,0 +1,34 @@
+{
+  "angle": {
+    "topic": "Problème de Monty Hall",
+    "hook": "Trois portes.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "monty_hall",
+    "title": "Faut-il changer de porte ? (Monty Hall)",
+    "hook": "Trois portes.",
+    "narration": "Trois portes. Une cache une voiture, les deux autres une chèvre. Tu choisis une porte. Le présentateur, qui sait où est la voiture, ouvre une autre porte avec une chèvre. Faut-il changer de porte ? Oui. En changeant, on gagne deux fois sur trois. En restant, une fois sur trois. Voici trois mille parties simulées. Le résultat est sans appel. C'est le problème de Monty Hall. Abonne-toi pour la suite.",
+    "overlay_title": "Problème de Monty Hall",
+    "overlay_subtitle": "3 000 parties simulées",
+    "anchors": [
+      "Voici"
+    ],
+    "params": {},
+    "description": "Le problème de Monty Hall simulé sur 3000 parties : changer de porte fait gagner deux fois sur trois.",
+    "tags": [
+      "monty hall",
+      "probabilités",
+      "paradoxe",
+      "maths",
+      "jeu télévisé",
+      "animation maths",
+      "statistiques",
+      "sciences"
+    ],
+    "hashtags": [
+      "maths",
+      "probabilites"
+    ]
+  }
+}

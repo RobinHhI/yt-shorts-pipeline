@@ -1,0 +1,35 @@
+{
+  "angle": {
+    "topic": "Interférences de deux ondes",
+    "hook": "Deux sources font des vagues dans l'eau.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "waves",
+    "title": "Interférences : quand les ondes s'annulent",
+    "hook": "Deux sources font des vagues dans l'eau.",
+    "narration": "Deux sources font des vagues dans l'eau. Là où deux crêtes se rencontrent, la vague double. Là où une crête rencontre un creux, elle s'annule. Ça s'appelle l'interférence. Regarde ce qui se passe quand j'écarte les sources. Les franges se resserrent. C'est la même chose pour la lumière et pour le son. Au début du dix-neuvième siècle, Young a prouvé que la lumière est une onde grâce à ça. Abonne-toi pour la suite.",
+    "overlay_title": "Interférences",
+    "overlay_subtitle": "deux sources d'ondes",
+    "anchors": [
+      "j'écarte",
+      "resserrent"
+    ],
+    "params": {},
+    "description": "Interférence de deux ondes : renforcement, annulation et franges qui se resserrent quand on écarte les sources.",
+    "tags": [
+      "interférences",
+      "ondes",
+      "physique",
+      "expérience de Young",
+      "lumière",
+      "animation physique",
+      "sciences",
+      "onde"
+    ],
+    "hashtags": [
+      "physique",
+      "ondes"
+    ]
+  }
+}

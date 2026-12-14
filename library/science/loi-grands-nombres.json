@@ -1,0 +1,34 @@
+{
+  "angle": {
+    "topic": "Loi des grands nombres",
+    "hook": "Je lance une pièce.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "large_numbers",
+    "title": "La loi des grands nombres en 30 secondes",
+    "hook": "Je lance une pièce.",
+    "narration": "Je lance une pièce. Pile ou face. Sur dix lancers, on peut avoir sept piles : rien d'étonnant. Mais plus on lance, plus la proportion de piles se rapproche de cinquante pour cent. C'est la loi des grands nombres. Attention : ça ne veut pas dire que le hasard se rattrape. Une pièce n'a pas de mémoire. Les écarts deviennent juste minuscules en proportion. Abonne-toi pour la suite.",
+    "overlay_title": "Loi des grands nombres",
+    "overlay_subtitle": "14 séries de lancers de pièce",
+    "anchors": [
+      "Attention"
+    ],
+    "params": {},
+    "description": "La loi des grands nombres animée : la proportion de piles converge vers 50 % quand on multiplie les lancers.",
+    "tags": [
+      "loi des grands nombres",
+      "probabilités",
+      "pile ou face",
+      "statistiques",
+      "maths",
+      "animation maths",
+      "hasard",
+      "sciences"
+    ],
+    "hashtags": [
+      "maths",
+      "probabilites"
+    ]
+  }
+}

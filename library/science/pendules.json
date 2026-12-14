@@ -1,0 +1,36 @@
+{
+  "angle": {
+    "topic": "Pendules doubles et chaos",
+    "hook": "Voici soixante pendules doubles.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "double_pendulum",
+    "title": "1 millième de degré change tout : le chaos",
+    "hook": "Voici soixante pendules doubles.",
+    "narration": "Voici soixante pendules doubles. Ils partent presque du même point. Entre chacun, un millième de degré. Rien de plus. Au début, ils bougent ensemble. Mais regardez bien. Peu à peu, ils se séparent. Et soudain, c'est le chaos. C'est l'effet papillon. Une minuscule différence au départ, et le futur devient imprévisible. Pourtant, les équations sont parfaitement connues. Rien n'est aléatoire. C'est ça, le chaos déterministe. Abonne-toi pour la suite.",
+    "overlay_title": "60 pendules doubles",
+    "overlay_subtitle": "écart de départ : 0,001° seulement",
+    "anchors": [
+      "séparent",
+      "chaos"
+    ],
+    "params": {},
+    "description": "60 pendules doubles quasi identiques qui finissent par diverger : une simulation réelle de l'effet papillon et du chaos déterministe.",
+    "tags": [
+      "chaos",
+      "effet papillon",
+      "pendule double",
+      "physique",
+      "simulation",
+      "sciences",
+      "maths",
+      "chaos déterministe",
+      "animation physique"
+    ],
+    "hashtags": [
+      "physique",
+      "chaos"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "angle": {
+    "topic": "Ondes stationnaires et harmoniques",
+    "hook": "Une corde de guitare vibre.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "standing_waves",
+    "title": "Comment vibre une corde de guitare",
+    "hook": "Une corde de guitare vibre.",
+    "narration": "Une corde de guitare vibre. Elle peut vibrer sur toute sa longueur : c'est le son fondamental. Ou en deux moitiés : un son une octave plus haut. Ou en trois, en quatre. Les points qui ne bougent jamais s'appellent des nœuds. Chaque mode a sa fréquence, un multiple de la première. C'est comme ça qu'un instrument produit une note et ses harmoniques. Abonne-toi pour la suite.",
+    "overlay_title": "Ondes stationnaires",
+    "overlay_subtitle": "modes de vibration d'une corde",
+    "anchors": [
+      "deux",
+      "trois",
+      "quatre"
+    ],
+    "params": {},
+    "description": "Les modes de vibration d'une corde : fondamental, harmoniques et nœuds, animés.",
+    "tags": [
+      "ondes stationnaires",
+      "corde vibrante",
+      "harmoniques",
+      "physique",
+      "musique",
+      "guitare",
+      "animation physique",
+      "sciences"
+    ],
+    "hashtags": [
+      "physique",
+      "musique"
+    ]
+  }
+}

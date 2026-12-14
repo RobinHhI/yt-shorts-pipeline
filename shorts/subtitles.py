@@ -7,6 +7,7 @@ from .config import HEIGHT, WIDTH, Settings
 from .tts import Word
 
 GOLD = r"\c&H00D7FF&"      # ASS = BGR : or
+CYCLE = [r"\c&H00D7FF&", r"\c&HFFFF00&", r"\c&HC800FF&", r"\c&H00FF00&", r"\c&H0080FF&"]  # or, cyan, rose, vert, orange
 WHITE = r"\c&HFFFFFF&"
 SUB_Y = 1250               # sous la zone centrale, au-dessus de l'interface Shorts (boutons / titre)
 STRONG_END = (".", "!", "?", "…", ":", ";")
@@ -43,6 +44,8 @@ def _chunks(words: list[Word], max_words: int = 3, max_chars: int = 16) -> list[
 
 def build_ass(cfg: Settings, words: list[Word], hook: str, total: float) -> str:
     font = cfg.subtitle_font
+    br = cfg.style == "brainrot"
+    sub_size, sub_y, outline = (112, 1050, 11) if br else (88, SUB_Y, 8)
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {WIDTH}
@@ -52,7 +55,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{font},88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1
+Style: Sub,{font},{sub_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{outline},3,5,60,60,0,1
 Style: Hook,{font},80,&H00FFFFFF,&H00FFFFFF,&H002020E0,&H00000000,-1,0,0,0,100,100,0,0,3,22,0,8,80,80,340,1
 
 [Events]
@@ -66,7 +69,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         )
 
     n = len(words)
-    for chunk in _chunks(words):
+    for ci, chunk in enumerate(_chunks(words, *((2, 12) if br else (3, 16)))):
         for pos, wi in enumerate(chunk):
             w = words[wi]
             start = w.start
@@ -77,9 +80,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j in chunk:
                 tok = _esc(words[j].text)
                 if j == wi:
-                    parts.append("{" + GOLD + r"\fscx115\fscy115}" + tok + "{" + WHITE + r"\fscx100\fscy100}")
+                    parts.append("{" + (CYCLE[ci % len(CYCLE)] if br else GOLD) + (r"\fscx130\fscy130}" if br else r"\fscx115\fscy115}") + tok + "{" + WHITE + r"\fscx100\fscy100}")
                 else:
                     parts.append(tok)
-            text = r"{\an5\pos(" + f"{WIDTH // 2},{SUB_Y}" + ")}" + " ".join(parts)
+            text = r"{\an5\pos(" + f"{WIDTH // 2},{sub_y}" + ")}" + " ".join(parts)
             lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Sub,,0,0,0,,{text}")
     return header + "\n".join(lines) + "\n"

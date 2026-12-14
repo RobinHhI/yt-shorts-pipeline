@@ -3,6 +3,7 @@
 
   python main.py run                 # veille -> script -> vidéo -> upload programmé
   python main.py run --dry-run       # même chose hors-ligne, sans clé ni upload (test)
+  python main.py signals | ingest fichier.json   # mode sans clé LLM : Claude écrit le script
   python main.py trends|script|video|publish [--run runs/<dossier>]
   python main.py auth                # autorisation OAuth YouTube (une seule fois)
 """
@@ -35,6 +36,11 @@ def main() -> int:
     r = sub.add_parser("run", parents=[common], help="toutes les étapes")
     r.add_argument("--topic", help="imposer un sujet")
     r.add_argument("--no-publish", action="store_true", help="s'arrêter avant l'upload")
+    sg = sub.add_parser("signals", parents=[common], help="tendances du jour -> fichier JSON (sans LLM)")
+    sg.add_argument("--out", type=Path, default=Path("signals.json"))
+    ig = sub.add_parser("ingest", parents=[common], help="importer un angle + script écrits (JSON)")
+    ig.add_argument("file", type=Path)
+    sub.add_parser("scenes", parents=[common], help="catalogue des scènes du style science (JSON)")
     sub.add_parser("auth", parents=[common], help="autoriser l'accès YouTube")
     args = p.parse_args()
 
@@ -51,7 +57,20 @@ def main() -> int:
             youtube.get_service(cfg)
             log(f"autorisation OK, jeton enregistré dans {cfg.yt_token_file}")
             return 0
-        if args.cmd == "trends":
+        if args.cmd == "scenes":
+            import json
+            from shorts.science import catalog
+            print(json.dumps(catalog(), ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "signals":
+            from shorts.util import write_json
+            data = pipeline.stage_signals(cfg)
+            write_json(args.out, data)
+            log(f"{len(data['signals'])} signaux écrits dans {args.out}")
+            return 0
+        if args.cmd == "ingest":
+            run = pipeline.stage_ingest(cfg, args.file)
+        elif args.cmd == "trends":
             run = pipeline.stage_trends(cfg, args.topic)
         elif args.cmd == "run":
             run = pipeline.stage_run(cfg, args.topic, publish=not args.no_publish)

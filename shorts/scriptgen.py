@@ -22,6 +22,7 @@ SCRIPT_SCHEMA = {
                     "narration": {"type": "string", "description": "Texte parlé de la scène (1-2 phrases courtes)."},
                     "visual_query": {"type": "string", "description": "2-4 mots-clés EN ANGLAIS, concrets et filmables, pour une banque de vidéos libres."},
                     "on_screen_text": {"type": "string", "description": "3 mots max, mot-clé de la scène."},
+                    "sfx": {"type": "string", "enum": ["boom", "bonk", "whoosh", "ding", "none"], "description": "Bruitage au début de la scène (style brainrot)."},
                 },
                 "required": ["narration", "visual_query", "on_screen_text"],
             },
@@ -48,6 +49,14 @@ def _word_bounds(cfg: Settings) -> tuple[int, int]:
 
 
 def generate(cfg: Settings, angle: dict) -> dict:
+    if cfg.style == "science":
+        if not cfg.dry_run:
+            raise RuntimeError("Style science : écrire le script avec Claude (`signals` puis `ingest`) "
+                               "ou importer un script de library/science/ avec `ingest`.")
+        from pathlib import Path
+        demo = json.loads((Path(__file__).resolve().parent.parent / "library" / "science" / "pendules.json")
+                          .read_text(encoding="utf-8"))
+        return finalize(cfg, demo["script"], angle)
     if cfg.dry_run:
         raw = json.loads(json.dumps(DEMO_SCRIPT))
         return finalize(cfg, raw, angle)
@@ -76,6 +85,22 @@ def generate(cfg: Settings, angle: dict) -> dict:
         "Texte parlé : pas d'emoji, pas de markdown, ponctuation soignée pour la prosodie.\n"
         "Titre : accrocheur, mot-clé principal en début, honnête vis-à-vis du contenu."
     )
+    if cfg.style == "brainrot":
+        system = (
+            f"Tu écris des scripts de YouTube Shorts « brainrot » en {cfg.language} : récit absurde, sans queue ni tête, "
+            f"à débit très rapide. Durée visée : {cfg.min_seconds}-{cfg.max_seconds} secondes, soit {lo} à {hi} mots.\n"
+            "Univers : personnages et objets ORIGINAUX aux noms inventés et ridicules. Interdit : personnages, "
+            "marques ou mèmes existants (aucune reprise de franchise).\n"
+            "Écriture : phrases de 3 à 8 mots, ton pince-sans-rire, escalade de plus en plus absurde, une phrase "
+            "répétée comme refrain, fin en suspens qui donne envie de revoir ou de s'abonner. 12 à 16 scènes, "
+            "une phrase par scène.\n"
+            "Le hook (8 mots max) est une phrase choc qui ouvre la scène 1.\n"
+            "visual_query = prompt d'image en ANGLAIS (10-20 mots) décrivant un personnage ou une scène absurde "
+            "et colorée ; réutilise exactement le même prompt pour qu'un personnage revienne.\n"
+            "sfx : un bruitage par scène parmi boom, bonk, whoosh, ding, none.\n"
+            "Contenu : jamais de haine, violence, sexualité ni sujet sensible ; humour inoffensif.\n"
+            "Texte parlé : pas d'emoji ni de markdown."
+        )
     base_user = "Sujet retenu :\n" + json.dumps(angle, ensure_ascii=False, indent=2)
 
     feedback = ""
@@ -129,11 +154,32 @@ def _build_description(cfg: Settings, body: str, hashtags: list[str]) -> str:
     return "\n\n".join(p for p in parts if p)[:4900]
 
 
+def _finalize_science(cfg: Settings, raw: dict, angle: dict) -> dict:
+    narration = " ".join(raw["narration"].split())
+    return {
+        "topic": angle["topic"],
+        "title": _build_title(raw["title"]),
+        "hook": " ".join(raw.get("hook", "").split()),
+        "scenes": [{"narration": narration, "visual_query": raw["scene"], "on_screen_text": "", "sfx": ""}],
+        "narration": narration,
+        "word_count": len(narration.split()),
+        "science": {"scene": raw["scene"], "params": raw.get("params", {}), "anchors": raw.get("anchors", []),
+                    "title": raw.get("overlay_title", ""), "subtitle": raw.get("overlay_subtitle", "")},
+        "description": _build_description(cfg, raw["description"], raw.get("hashtags", [])),
+        "tags": _build_tags(raw["tags"]),
+        "verification_needed": angle.get("verification_needed", []),
+        "source_urls": angle.get("source_urls", []),
+    }
+
+
 def finalize(cfg: Settings, raw: dict, angle: dict) -> dict:
+    if raw.get("scene"):
+        return _finalize_science(cfg, raw, angle)
     scenes = [
         {"narration": " ".join(s["narration"].split()),
          "visual_query": s["visual_query"].strip(),
-         "on_screen_text": (s.get("on_screen_text") or "").strip()}
+         "on_screen_text": (s.get("on_screen_text") or "").strip(),
+         "sfx": (s.get("sfx") or "").strip()}
         for s in raw["scenes"] if s["narration"].strip()
     ]
     hook = " ".join(raw["hook"].split())

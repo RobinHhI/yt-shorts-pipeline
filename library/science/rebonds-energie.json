@@ -1,0 +1,32 @@
+{
+  "angle": {
+    "topic": "Rebonds et perte d'énergie",
+    "hook": "Une balle tombe et rebondit.",
+    "verification_needed": []
+  },
+  "script": {
+    "scene": "bounce",
+    "title": "Pourquoi une balle finit par s'arrêter de rebondir",
+    "hook": "Une balle tombe et rebondit.",
+    "narration": "Une balle tombe et rebondit. À chaque rebond, elle perd de l'énergie, donc elle remonte moins haut. Avec un coefficient de restitution de zéro virgule neuf, elle remonte à quatre-vingt-un pour cent de sa hauteur. Avec zéro virgule cinq, seulement vingt-cinq pour cent. Et regarde la fin : les rebonds se rapprochent de plus en plus, jusqu'à ce que la balle s'arrête en un temps fini. Abonne-toi pour la suite.",
+    "overlay_title": "Rebonds",
+    "overlay_subtitle": "trois balles, trois élasticités",
+    "anchors": [],
+    "params": {},
+    "description": "Trois balles de coefficient de restitution différent : les rebonds diminuent et la balle s'arrête en un temps fini.",
+    "tags": [
+      "rebond",
+      "balle",
+      "énergie",
+      "coefficient de restitution",
+      "physique",
+      "animation physique",
+      "mécanique",
+      "sciences"
+    ],
+    "hashtags": [
+      "physique",
+      "sciences"
+    ]
+  }
+}
